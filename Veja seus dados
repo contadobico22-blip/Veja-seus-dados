@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Formulário com Monitoramento de Teclas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input, textarea {
+      display: block;
+      margin: 10px 0;
+      width: 300px;
+    }
+    .log {
+      margin-top: 20px;
+      background: #f0f0f0;
+      padding: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Formulário de Contato</h1>
+
+  <form action="https://exemplo.com/processar" method="POST">
+    <input type="text" name="nome" placeholder="Seu nome" required>
+    <input type="email" name="email" placeholder="Seu email" required>
+    <textarea name="mensagem" placeholder="Digite sua mensagem..." required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <div class="log">
+    <strong>Teclas pressionadas:</strong>
+    <div id="teclas"></div>
+  </div>
+
+  <script>
+    const teclas = document.getElementById('teclas');
+
+    document.addEventListener("keydown", function(event) {
+      const span = document.createElement("span");
+      span.textContent = event.key + ' ';
+      teclas.appendChild(span);
+    });
+  </script>
+
+</body>
+</html>
